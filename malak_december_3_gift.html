@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>٣ ديسمبر.. هدية دافئة إلى ملاك 🤍❄️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-midnight: #090e1a;
+      --bg-navy: #111b30;
+      --bg-twilight: #192744;
+      --gold-warm: #e6c17a;
+      --gold-light: #ffebb8;
+      --frost-blue: #9ec5ff;
+      --frost-soft: #dceaff;
+      --ivory-text: #fbf8f3;
+      --muted-ivory: #d5dce8;
+      --glass-surface: rgba(16, 25, 45, 0.80);
+      --glass-border: rgba(230, 193, 122, 0.36);
+      --shadow-luxury: 0 30px 75px rgba(0, 0, 0, 0.65), 0 0 45px rgba(158, 197, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 84% 12%, rgba(230, 193, 122, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 16% 88%, rgba(158, 197, 255, 0.16) 0%, transparent 48%),
+        linear-gradient(155deg, var(--bg-midnight) 0%, var(--bg-navy) 52%, var(--bg-twilight) 100%);
+      color: var(--ivory-text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 68px 16px 32px;
+    }
+
+    #winterCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Floating Bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      max-width: 530px;
+      margin: 0 auto;
+    }
+
+    .music-pill, .melody-switch {
+      pointer-events: auto;
+      background: rgba(18, 28, 50, 0.88);
+      border: 1px solid rgba(230, 193, 122, 0.42);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .melody-switch {
+      border-color: rgba(158, 197, 255, 0.42);
+      color: var(--frost-soft);
+    }
+
+    .music-pill:hover, .melody-switch:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold-light);
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      width: 16px;
+    }
+
+    .equalizer span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background: linear-gradient(to top, var(--frost-blue), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    .music-pill.playing .equalizer span:nth-child(1) { animation: eq 0.9s infinite ease-in-out; }
+    .music-pill.playing .equalizer span:nth-child(2) { animation: eq 0.6s infinite ease-in-out 0.2s; }
+    .music-pill.playing .equalizer span:nth-child(3) { animation: eq 0.8s infinite ease-in-out 0.4s; }
+    .music-pill.playing .equalizer span:nth-child(4) { animation: eq 0.7s infinite ease-in-out 0.1s; }
+
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Main Luxury Card */
+    .app-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      background: var(--glass-surface);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 34px;
+      padding: 30px 22px 26px;
+      box-shadow: var(--shadow-luxury);
+      backdrop-filter: blur(22px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .app-card::before,
+    .app-card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 15px;
+      color: rgba(230, 193, 122, 0.65);
+      pointer-events: none;
+    }
+    .app-card::before { top: 15px; right: 20px; }
+    .app-card::after { top: 15px; left: 20px; }
+
+    .screen {
+      display: none;
+      animation: screenEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenEntrance {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, rgba(230, 193, 122, 0.18), rgba(158, 197, 255, 0.16));
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(230, 193, 122, 0.42);
+      margin-bottom: 16px;
+    }
+
+    /* SCREEN 1: DECEMBER 3RD GIFT BOX */
+    .gift-stage {
+      position: relative;
+      width: 146px;
+      height: 134px;
+      margin: 4px auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 193, 122, 0.35) 0%, transparent 70%);
+      filter: blur(8px);
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .gift-bow {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 4;
+      margin-bottom: -3px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bow-loop {
+      width: 22px;
+      height: 16px;
+      border: 3.5px solid var(--gold-light);
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-18deg);
+      background: rgba(230, 193, 122, 0.18);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(18deg);
+      margin-right: -3px;
+    }
+
+    .gift-lid {
+      width: 118px;
+      height: 24px;
+      background: linear-gradient(135deg, #273b66, #1a2847);
+      border: 1.5px solid var(--gold-warm);
+      border-radius: 10px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      justify-content: center;
+    }
+
+    .gift-lid::after {
+      content: "";
+      width: 18px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold-light), var(--gold-warm));
+    }
+
+    .gift-stage.opened .gift-lid {
+      transform: translateY(-14px) rotate(-6deg);
+    }
+
+    .gift-stage.opened .gift-bow {
+      transform: translateY(-16px) rotate(-6deg);
+    }
+
+    .gift-box-body {
+      width: 106px;
+      height: 64px;
+      background: linear-gradient(145deg, #1f3054, #14203a);
+      border: 1.5px solid rgba(230, 193, 122, 0.55);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-box-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: 0 auto;
+      width: 18px;
+      background: linear-gradient(180deg, rgba(230, 193, 122, 0.85), rgba(184, 138, 61, 0.85));
+      z-index: 1;
+    }
+
+    .gift-name-tag {
+      position: relative;
+      z-index: 2;
+      background: #10192d;
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 16px;
+      padding: 2px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .gift-hint {
+      font-size: 12.5px;
+      color: var(--frost-soft);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .welcome-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 31px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-light) 58%, var(--frost-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .welcome-fusha {
+      font-family: 'Amiri', serif;
+      font-size: 19.5px;
+      color: var(--ivory-text);
+      line-height: 1.88;
+      margin-bottom: 14px;
+    }
+
+    .welcome-iraqi-whisper {
+      background: linear-gradient(135deg, rgba(230, 193, 122, 0.13), rgba(158, 197, 255, 0.11));
+      border: 1px dashed rgba(230, 193, 122, 0.48);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #f3f7ff;
+      line-height: 1.85;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #d8ad5c 0%, #9f7328 100%);
+      color: #0d1424;
+      border: 1px solid rgba(255, 240, 200, 0.65);
+      border-radius: 20px;
+      padding: 15px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(216, 173, 92, 0.28);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(216, 173, 92, 0.42);
+    }
+
+    /* SCREEN 2: CHAPTERS (FUSHA + IRAQI WHISPER) */
+    .chapter-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .chapter-dot.active {
+      width: 42px;
+      background: linear-gradient(90deg, var(--gold-light), var(--frost-blue));
+    }
+
+    .chapter-dot.visited {
+      background: rgba(230, 193, 122, 0.45);
+    }
+
+    .chapter-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-warm);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .writing-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(158, 197, 255, 0.06) 100%);
+      border: 1px solid rgba(230, 193, 122, 0.35);
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      margin-bottom: 15px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .chapter-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(230, 193, 122, 0.2), rgba(158, 197, 255, 0.2));
+      border: 1px solid rgba(230, 193, 122, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(158, 197, 255, 0.14);
+      border: 1px solid rgba(158, 197, 255, 0.38);
+      color: var(--frost-soft);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .chapter-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .fusha-block {
+      font-family: 'Amiri', serif;
+      font-size: 20.5px;
+      line-height: 1.95;
+      color: var(--ivory-text);
+      text-align: center;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .iraqi-block {
+      background: linear-gradient(135deg, rgba(230, 193, 122, 0.13), rgba(158, 197, 255, 0.11));
+      border-right: 3px solid var(--gold-light);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .iraqi-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .iraqi-text {
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #f4f7fc;
+      font-weight: 600;
+    }
+
+    .whisper-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px dashed var(--gold-warm);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whisper-btn:hover {
+      background: rgba(230, 193, 122, 0.16);
+    }
+
+    .whisper-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: rgba(158, 197, 255, 0.1);
+      border-radius: 14px;
+      border: 1px solid rgba(158, 197, 255, 0.35);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--frost-soft);
+      line-height: 1.75;
+      display: none;
+    }
+
+    .whisper-box.show {
+      display: block;
+      animation: fadePop 0.3s ease forwards;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory-text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .btn-next {
+      flex: 1;
+      background: linear-gradient(135deg, #d8ad5c, #9f7328);
+      color: #0d1424;
+      border: 1px solid rgba(255, 240, 200, 0.55);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(216, 173, 92, 0.25);
+    }
+
+    /* SCREEN 3: 4 INTERACTIVE KEEPSAKE CARDS */
+    .cards-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 27px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .cards-sub {
+      font-size: 14px;
+      color: var(--muted-ivory);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .keepsake-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .keepsake-card {
+      background: linear-gradient(145deg, rgba(230, 193, 122, 0.13), rgba(158, 197, 255, 0.11));
+      border: 1px solid rgba(230, 193, 122, 0.38);
+      border-radius: 18px;
+      padding: 14px 11px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .keepsake-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-light);
+    }
+
+    .keepsake-card.opened {
+      background: linear-gradient(145deg, rgba(34, 52, 88, 0.9), rgba(20, 31, 56, 0.95));
+      border-color: var(--frost-blue);
+    }
+
+    .keepsake-icon {
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .keepsake-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .keepsake-text {
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #f6f9ff;
+      font-weight: 600;
+    }
+
+    /* SCREEN 4: HOLD-TO-UNLOCK WARM SEAL */
+    .gate-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 28px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .gate-desc {
+      font-size: 14.5px;
+      color: var(--muted-ivory);
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .hold-container {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .progress-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 7;
+    }
+
+    .progress-ring-fill {
+      fill: none;
+      stroke: url(#winterGoldGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 434;
+      stroke-dashoffset: 434;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .hold-seal-btn {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #263961, #131e36);
+      border: 2px solid rgba(230, 193, 122, 0.6);
+      box-shadow: 0 12px 32px rgba(158, 197, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .hold-container.pressing .hold-seal-btn {
+      transform: scale(0.93);
+      box-shadow: 0 0 40px rgba(230, 193, 122, 0.55);
+    }
+
+    .hold-emoji {
+      font-size: 38px;
+      animation: gentleFloat 2s infinite ease-in-out;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .hold-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .hold-status {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--frost-soft);
+      min-height: 22px;
+      margin-bottom: 14px;
+    }
+
+    /* SCREEN 5: FINAL DECEMBER 3RD LETTER */
+    .final-seal-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #d8ad5c, #9f7328);
+      color: #0d1424;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 240, 200, 0.6);
+    }
+
+    .letter-parchment {
+      background:
+        radial-gradient(circle at top left, rgba(230, 193, 122, 0.13), transparent 55%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(158, 197, 255, 0.07) 100%);
+      border: 1.5px solid rgba(230, 193, 122, 0.45);
+      border-radius: 26px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      text-align: right;
+    }
+
+    .letter-salutation {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 24px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .letter-fusha {
+      font-family: 'Amiri', serif;
+      font-size: 19.5px;
+      line-height: 1.95;
+      color: var(--ivory-text);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .letter-iraqi-box {
+      background: rgba(158, 197, 255, 0.12);
+      border: 1px solid rgba(230, 193, 122, 0.42);
+      border-radius: 18px;
+      padding: 13px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: #f4f8ff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .letter-signature {
+      margin-top: 12px;
+      text-align: left;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 18px;
+      color: var(--frost-soft);
+    }
+
+    .warmth-banner {
+      background: linear-gradient(135deg, rgba(230, 193, 122, 0.18) 0%, rgba(158, 197, 255, 0.18) 100%);
+      border: 1.5px solid var(--gold-warm);
+      border-radius: 22px;
+      padding: 15px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .warmth-banner:hover {
+      transform: scale(1.02);
+    }
+
+    .warmth-main-text {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .warmth-sub-hint {
+      font-size: 11.5px;
+      color: var(--frost-soft);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .final-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-shower {
+      background: linear-gradient(135deg, #d8ad5c, #9f7328);
+      color: #0d1424;
+      border: 1px solid rgba(255, 240, 200, 0.55);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-restart {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 193, 122, 0.42);
+      color: var(--gold-light);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tap-float-word {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(17, 27, 48, 0.95);
+      animation: floatWordUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatWordUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.85); }
+      20% { opacity: 1; transform: translate(-50%, -12px) scale(1.04); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="winterCanvas"></canvas>
+
+  <!-- Top Controls -->
+  <header class="top-bar">
+    <button class="music-pill" id="musicToggle">
+      <div class="equalizer">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span id="musicStatusText">موسيقى ديسمبر ❄️</span>
+    </button>
+
+    <button class="melody-switch" id="melodySwitch">
+      ❄️ لحن الشتاء الدافئ
+    </button>
+  </header>
+
+  <main class="app-card">
+
+    <!-- SCREEN 1: DECEMBER 3RD GIFT ENTRANCE -->
+    <section class="screen active" id="welcomeScreen">
+      <div class="date-badge">❄️ الثالث من ديسمبر • إلى ملاك 🤍</div>
+
+      <div class="gift-stage" id="giftTrigger" title="المسي الهدية لفتحها">
+        <div class="gift-glow"></div>
+        <div class="gift-bow">
+          <div class="bow-loop"></div>
+          <div class="bow-loop right"></div>
+        </div>
+        <div class="gift-lid"></div>
+        <div class="gift-box-body">
+          <span class="gift-name-tag">ملاك</span>
+        </div>
+      </div>
+
+      <div class="gift-hint" id="giftHint">🎀 المسي صندوق الهدية حتى ينفتح...</div>
+
+      <h1 class="welcome-title">في ٣ ديسمبر.. هديةٌ تعبرُ المسافات</h1>
+      <p class="welcome-fusha">
+        في هذا اليوم يتهادى الناسُ ما يقيهم بردَ الشتاء؛ ولأنَّ المسافةَ حالت دون أن أضعَ هديتي بين يديكِ، جمعتُ لكِ هنا كلماتٍ تشبهُ لطافتكِ ونقاءكِ، لتبقى قريبةً منكِ أينما كنتِ.
+      </p>
+
+      <div class="welcome-iraqi-whisper">
+        «اليوم ٣ ديسمبر والناس تتهادى أشياء دافية، ولأن المسافة بعيدة وما كدرت أقدملج هدية بإيدي، سويتلج هالمساحة البسيطة باسمج يا ملاك.. بلكي توصلج بيها طيبة هاليوم وتبقى ذكرى حلوة يمج 🤍»
+      </div>
+
+      <button class="btn-primary" id="startBtn">
+        <span>افتحي صفحات الهدية يا ملاك ✨</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: DUAL-VOICE CHAPTERS (FUSHA + IRAQI WHISPER) -->
+    <section class="screen" id="chaptersScreen">
+      <div class="chapter-dots" id="chapterDots"></div>
+
+      <div class="chapter-meta">
+        <span id="chapterCounter">الصفحة 1 من 6</span>
+        <span>•</span>
+        <span id="chapterTag">هدية ٣ ديسمبر</span>
+      </div>
+
+      <div class="writing-card" id="writingCard">
+        <div class="chapter-icon" id="chapterIcon">🧣</div>
+        <div class="theme-pill" id="themePill">
+          <span>✨</span>
+          <span id="themePillText"></span>
+        </div>
+
+        <h2 class="chapter-title" id="chapterTitle"></h2>
+
+        <!-- Fusha Literary Paragraph -->
+        <p class="fusha-block" id="chapterFusha"></p>
+
+        <!-- Iraqi Whisper Section -->
+        <div class="iraqi-block">
+          <div class="iraqi-label">🤍 همسة بالعراقي:</div>
+          <p class="iraqi-text" id="chapterIraqi"></p>
+        </div>
+
+        <button class="whisper-btn" id="whisperBtn">
+          <span>💌 سطر إضافي مخبّأ إلج هنا</span>
+        </button>
+        <div class="whisper-box" id="whisperBox"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-secondary" id="prevBtn">السابق</button>
+        <button class="btn-next" id="nextBtn">الصفحة التالية 🤍</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: 4 INTERACTIVE KEEPSAKE CARDS -->
+    <section class="screen" id="cardsScreen">
+      <div class="date-badge">🎁 ٤ بطاقات دافئة ليوم ٣ ديسمبر</div>
+      <h2 class="cards-title">أشياء صغيرة تشبهج يا ملاك</h2>
+      <p class="cards-sub">
+        افتحي كل بطاقة حتى تقرين الكلمة المخبّأة بداخلها 🤍
+      </p>
+
+      <div class="keepsake-grid" id="keepsakeGrid"></div>
+
+      <div class="nav-row">
+        <button class="btn-secondary" id="backFromCardsBtn">السابق</button>
+        <button class="btn-next" id="toGateBtn">الرسالة الختامية ✨</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: HOLD-TO-UNLOCK SEAL -->
+    <section class="screen" id="gateScreen">
+      <div class="date-badge">🕯️ ختام هدية ٣ ديسمبر</div>
+      <h2 class="gate-title">رسالةٌ تبقى معكِ</h2>
+      <p class="gate-desc">
+        بقيت كلمةٌ أخيرة في هذا اليوم؛ ضعي إصبعكِ مطولاً على الختم الذهبي حتى يكتمل الضوء وتُفتح لكِ الرسالة.
+      </p>
+
+      <div class="hold-container" id="holdContainer">
+        <svg class="progress-ring" width="158" height="158">
+          <defs>
+            <linearGradient id="winterGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffebb8" />
+              <stop offset="100%" stop-color="#9ec5ff" />
+            </linearGradient>
+          </defs>
+          <circle class="progress-ring-bg" cx="79" cy="79" r="69"></circle>
+          <circle class="progress-ring-fill" id="progressRingFill" cx="79" cy="79" r="69"></circle>
+        </svg>
+        <div class="hold-seal-btn">
+          <span class="hold-emoji">🤍</span>
+          <span class="hold-label">اضغطي مطولاً</span>
+        </div>
+      </div>
+
+      <div class="hold-status" id="holdStatus">استمري بالضغط لفتح الرسالة الختامية...</div>
+
+      <button class="btn-secondary" id="backToCardsBtn" style="padding: 9px 16px; font-size: 13px;">العودة للبطاقات</button>
+    </section>
+
+    <!-- SCREEN 5: FINAL LETTER -->
+    <section class="screen" id="finalScreen">
+      <div class="final-seal-tag">❄️ ٣ ديسمبر • ذكرى دافئة إلى ملاك 🤍</div>
+
+      <div class="letter-parchment">
+        <div class="letter-salutation">إلى صاحبةِ اللطفِ والهدوء.. ملاك</div>
+
+        <p class="letter-fusha">
+          في الثالثِ من ديسمبر، أردتُ أن أهديكِ شيئاً لا يبهتُ مع الوقت؛ شيئاً يذكّركِ بأنَّ لطافتكِ النادرة، وطيبةَ قلبكِ، وهدوءَ عينيكِ، تتركُ في الحياةِ أثراً جميلاً لا يُنسى. وإن باعدت بيننا المسافاتُ اليوم، فالمكانةُ الصادقةُ لا تقيسُها الأمتار، بل يحفظُها التقديرُ والاحترامُ والدعاءُ لكِ بالخيرِ دائماً.
+        </p>
+
+        <div class="letter-iraqi-box">
+          «وإحجيها إلج ببساطة ومن كل قلبي يا ملاك: صحيح بعيد وما كدرت أهديج شي ملموس اليوم، بس خلي هالكلمات يمج وضمّيها بقلبج.. إنتِ إنسانة لطيفة وطيبة وتستاهلين كل فرح وراحة بال بهالدنيا، وعسى أيامج كلها دافية وحلوة مثل روحج 🤍❄️»
+        </div>
+
+        <div class="letter-signature">مع خالص التقدير والودّ 🤍</div>
+      </div>
+
+      <div class="warmth-banner" id="warmthBanner">
+        <div class="warmth-main-text">دمتِ بخيرٍ وطمأنينة يا ملاك ❄️🤍</div>
+        <div class="warmth-sub-hint">اضغطي هنا لتتساقط نجوم وثلوج ديسمبر ✨</div>
+      </div>
+
+      <div class="final-actions">
+        <button class="btn-shower" id="showerWarmthBtn">انثري دفء ديسمبر ❄️</button>
+        <button class="btn-restart" id="restartBtn">قراءة الهدية من البداية ↺</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================
+       1. DUAL-VOICE CHAPTERS (FUSHA + IRAQI WHISPER)
+       ========================================================== */
+    const chapters = [
+      {
+        icon: "🧣",
+        tag: "فكرة ٣ ديسمبر",
+        pill: "هدية تعبر المسافات دون أن تنقص",
+        title: "حين تعجزُ المسافة.. تسبقُ الكلمات",
+        fusha: "ليست الهدايا دائماً أشياءً تُلفُّ بالورق وتُسلَّمُ باليد؛ أصدقُ الهدايا هي التي تُصاغُ باهتمامٍ صادق لتصلَ إلى القلبِ مباشرةً، فتختصرُ المسافات وتمنحُ الروحَ دفئاً في بردِ ديسمبر.",
+        iraqi: "صحيح بعيد عنج وما كدرت أجيبلج هدية بإيدي اليوم، بس ما حبيت يمر ٣ ديسمبر بدون ما أوصلج شي مرتب يليق بيج ويخليج تبتسمين من تقرينه 🤍",
+        whisper: "المسافة مجرد أرقام، أما المعزّة والتقدير فمكانهم محفوظ بكل وقت ✨"
+      },
+      {
+        icon: "🌿",
+        tag: "لطافتكِ",
+        pill: "رقةٌ طبيعية لا تعرف التكلّف",
+        title: "لطافتكِ.. راحةٌ تشبهُ المطرَ الهادئ",
+        fusha: "فيكِ من اللطفِ ما يجعلُ الحديثَ معكِ سكينةً لا تُملّ، وفي حضوركِ هدوءٌ يشبهُ نسمةً صافيةً في مساءٍ شتوي؛ لا تتكلّفين الرقة، لأنها جزءٌ أصيلٌ من طبيعتكِ يا ملاك.",
+        iraqi: "لطافتج وأسلوبج الراقي بيهم راحة عجيبة يا ملاك، تخلي الواحد يحس إن الدنيا بعدها بخير وبيها ناس روحها حلوة ونظيفة مثلج 🌿",
+        whisper: "اسم على مسمى فعلاً.. ملاك بطباعج وبهدوئج 🤍"
+      },
+      {
+        icon: "✨",
+        tag: "عيونكِ",
+        pill: "سكينةٌ تسكن النظرة",
+        title: "عيونكِ.. حكايةُ الهدوءِ والعمق",
+        fusha: "في عينيكِ طمأنينةٌ تشبهُ السماءَ حين يصفو ليلُ ديسمبر؛ نظرةٌ هادئةٌ تختصرُ الكثيرَ من الكلام، وتُشعرُ من يتأمّلها بأنَّ السكينةَ ما زالت تسكنُ هذا العالم.",
+        iraqi: "عيونج بيهن هدوء وجمال يختلف عن الكل، نظرتج وحدها كفيلة تغيّر تعب اليوم وتزرع راحة بالقلب ✨",
+        whisper: "الله يحفظ عيونج الحلوة من كل تعب أو حزن 🤍"
+      },
+      {
+        icon: "💎",
+        tag: "طيبة قلبكِ",
+        pill: "مودةٌ صافية ومعدنٌ أصيل",
+        title: "محبتكِ الصافية.. أثرٌ لا يزول",
+        fusha: "أجملُ ما يميّزكِ هو ذلك القلبُ الذي يفيضُ مودةً ونقاءً دون انتظارِ مقابل؛ تمنحين من حولكِ اهتماماً صادقاً، وتتركين في كلِّ مكانٍ تمرّين به أثراً طيباً لا يُنسى.",
+        iraqi: "طيبة قلبج ومحبتج الصافية تخلي كل من يعرفج يعزّج ويحترمج من كل قلبه، لأن معدنچ ذهب وما يتغير أبد 💎",
+        whisper: "قليلين بهالزمن اللي يشبهون نقاء روحج وطيبة أصلج ✨"
+      },
+      {
+        icon: "☀️",
+        tag: "بهجة حضوركِ",
+        pill: "ابتسامة تخفف ثقل الأيام",
+        title: "حضوركِ.. ضوءٌ يبدّدُ عتمةَ التعب",
+        fusha: "تمرُّ على الإنسانِ أيامٌ يثقلُ فيها صمتُ العالم، ثم يأتي طيفُ حديثكِ أو بسمتكِ ليُعيدَ للأشياءِ توازنها، وكأنَّ وجودكِ في هذا الكونِ طمأنينةٌ جاءت في وقتها.",
+        iraqi: "سوالفج الحلوة وروحج الطيبة تخفف هواي من ضوجة الأيام، وتخلي الواحد يحس إن أكو شي جميل يستاهل الواحد يبتسم له ☀️",
+        whisper: "عسى الابتسامة ما تفارق وجهج بكل أيام ديسمبر وكل سنينج الجاية 🤍"
+      },
+      {
+        icon: "🕊️",
+        tag: "احتواءٌ وذكرى",
+        pill: "كلماتٌ تضمّكِ بدفئها",
+        title: "احتواءٌ يرافقكِ أينما كنتِ",
+        fusha: "إن لم تسمحِ المسافةُ بأن أكونَ قريباً في هذا اليوم، فلتكن هذه الصفحاتُ وشاحاً دافئاً يلتفُّ حول روحكِ في بردِ ديسمبر، يذكّركِ دائماً بأنكِ غاليةٌ ومُقدَّرة.",
+        iraqi: "خلي هالكلمات يمج وضمّيها بقلبج، وكل ما تحسين الدنيا باردة تذكري إن أكو شخص يقدّرج ويعزّج ويتمنالج الخير وين ما جنتي 🧣🤍",
+        whisper: "مكانج عالي ومحفوظ دائماً يا ملاك 🕊️"
+      }
+    ];
+
+    /* ==========================================================
+       2. INTERACTIVE KEEPSAKE CARDS (4 CARDS)
+       ========================================================== */
+    const keepsakeData = [
+      {
+        icon: "🧣",
+        label: "دفء ديسمبر",
+        text: "لو بيدي أهديج كل دفء هالشتاء، بس أهديج دعوة صادقة إن البرد والحزن ما يوصلون لقلبج أبد."
+      },
+      {
+        icon: "👀",
+        label: "هدوء عيونج",
+        text: "عيونج مو بس حلوة، بيهن براءة وسكينة تخلي الواحد يرتاح أول ما يباوعلهن."
+      },
+      {
+        icon: "🌿",
+        label: "لطافتج ورقتج",
+        text: "أسلوبج الهادئ وطيبة قلبج تخليج مميزة بكل مكان، لا تغيرين طبعج الحلو أبد يا ملاك."
+      },
+      {
+        icon: "🕊️",
+        label: "معزّة رغم البعد",
+        text: "رغم المسافة، تبقين إنسانة عزيزة وغالية، وأي وقت تحتاجين كلمة طيبة تلقيني موجود."
+      }
+    ];
+
+    const keepsakeGridEl = document.getElementById('keepsakeGrid');
+    keepsakeData.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'keepsake-card';
+      card.innerHTML = `
+        <div class="keepsake-icon">${item.icon}</div>
+        <div class="keepsake-label">${item.label}</div>
+      `;
+      let opened = false;
+      card.addEventListener('click', () => {
+        audioEngine.start();
+        audioEngine.playChime(783.99);
+        const rect = card.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+        if (!opened) {
+          opened = true;
+          card.classList.add('opened');
+          card.innerHTML = `<div class="keepsake-text">${item.text}</div>`;
+        } else {
+          opened = false;
+          card.classList.remove('opened');
+          card.innerHTML = `
+            <div class="keepsake-icon">${item.icon}</div>
+            <div class="keepsake-label">${item.label}</div>
+          `;
+        }
+      });
+      keepsakeGridEl.appendChild(card);
+    });
+
+    /* ==========================================================
+       3. GENTLE WINTER MUSIC BOX & PIANO WEB AUDIO ENGINE
+       ========================================================== */
+    class WinterAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.mode = 'musicbox';
+        this.masterGain = null;
+
+        this.sequences = {
+          musicbox: [
+            { notes: [329.63, 493.88], dur: 1.4 },
+            { notes: [587.33], dur: 1.0 },
+            { notes: [659.25], dur: 1.6 },
+            { notes: [493.88], dur: 1.2 },
+            { notes: [261.63, 392.00], dur: 1.4 },
+            { notes: [493.88], dur: 1.0 },
+            { notes: [523.25], dur: 1.8 },
+            { notes: [293.66, 440.00], dur: 1.4 },
+            { notes: [523.25], dur: 1.0 },
+            { notes: [587.33], dur: 1.6 },
+            { notes: [440.00], dur: 1.2 },
+            { notes: [196.00, 392.00], dur: 1.4 },
+            { notes: [493.88], dur: 1.2 },
+            { notes: [440.00], dur: 2.0 }
+          ],
+          piano: [
+            { notes: [220.00, 329.63, 523.25], dur: 2.2 },
+            { notes: [493.88], dur: 1.2 },
+            { notes: [523.25], dur: 1.4 },
+            { notes: [659.25], dur: 1.8 },
+            { notes: [174.61, 261.63, 440.00], dur: 2.2 },
+            { notes: [392.00], dur: 1.2 },
+            { notes: [440.00], dur: 1.4 },
+            { notes: [523.25], dur: 1.8 },
+            { notes: [130.81, 261.63, 392.00], dur: 2.2 },
+            { notes: [329.63], dur: 1.2 },
+            { notes: [392.00], dur: 1.4 },
+            { notes: [587.33], dur: 1.8 },
+            { notes: [196.00, 293.66, 493.88], dur: 2.2 },
+            { notes: [440.00], dur: 1.2 },
+            { notes: [392.00], dur: 1.6 },
+            { notes: [329.63], dur: 2.0 }
+          ]
+        };
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContextClass();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.42, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+      }
+
+      async start() {
+        this.init();
+        if (this.ctx.state === 'suspended') {
+          try { await this.ctx.resume(); } catch (e) { return false; }
+        }
+        if (this.ctx.state !== 'running') return false;
+        if (this.isPlaying) return true;
+        this.isPlaying = true;
+        this.updateUI();
+        this.scheduleNext();
+        return true;
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.timer);
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+
+      switchMode() {
+        this.mode = this.mode === 'musicbox' ? 'piano' : 'musicbox';
+        this.step = 0;
+        const btn = document.getElementById('melodySwitch');
+        btn.textContent = this.mode === 'musicbox' ? '❄️ لحن الشتاء الدافئ' : '🎹 بيانو هادئ';
+        this.playChime(659.25);
+      }
+
+      playTone(freq, duration) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(this.mode === 'musicbox' ? 1850 : 1150, now);
+
+        const osc2Gain = this.ctx.createGain();
+        osc2Gain.gain.setValueAtTime(0.14, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.10, now + 0.06);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.9);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(noteGain);
+        noteGain.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 1.0);
+        osc2.stop(now + duration + 1.0);
+      }
+
+      playChime(freq = 659.25) {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.075, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+        osc.connect(g);
+        g.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 1.1);
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying) return;
+        const seq = this.sequences[this.mode];
+        const current = seq[this.step % seq.length];
+        current.notes.forEach((n, idx) => {
+          setTimeout(() => this.playTone(n, current.dur), idx * 50);
+        });
+        this.step++;
+        const intervalMs = this.mode === 'musicbox' ? 680 : 780;
+        this.timer = setTimeout(() => this.scheduleNext(), intervalMs);
+      }
+
+      updateUI() {
+        const pill = document.getElementById('musicToggle');
+        const text = document.getElementById('musicStatusText');
+        if (this.isPlaying) {
+          pill.classList.add('playing');
+          text.textContent = 'الموسيقى تعمل ❄️';
+        } else {
+          pill.classList.remove('playing');
+          text.textContent = 'تشغيل الموسيقى 🔇';
+        }
+      }
+    }
+
+    const audioEngine = new WinterAudioEngine();
+    window.addEventListener('DOMContentLoaded', () => audioEngine.start());
+
+    function unlockAudioOnFirstGesture() {
+      audioEngine.start();
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+        window.removeEventListener(evt, unlockAudioOnFirstGesture);
+      });
+    }
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, unlockAudioOnFirstGesture, { passive: true });
+    });
+
+    document.getElementById('musicToggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEngine.toggle();
+    });
+
+    document.getElementById('melodySwitch').addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEngine.start();
+      audioEngine.switchMode();
+    });
+
+    /* ==========================================================
+       4. WINTER SNOWFLAKES & GOLDEN LIGHT PARTICLES
+       ========================================================== */
+    const canvas = document.getElementById('winterCanvas');
+    const ctx2d = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class WinterParticle {
+      constructor(x, y, burst = false) {
+        this.x = x !== undefined ? x : Math.random() * canvas.width;
+        this.y = y !== undefined ? y : -20;
+        this.burst = burst;
+        const types = ['❄️', '✨', '🤍', '✦', '🌟'];
+        this.char = types[Math.floor(Math.random() * types.length)];
+        this.size = burst ? (13 + Math.random() * 13) : (11 + Math.random() * 10);
+        this.vx = burst ? (Math.random() - 0.5) * 6.0 : (Math.random() - 0.5) * 0.6;
+        this.vy = burst ? (-2.2 - Math.random() * 4.8) : (0.55 + Math.random() * 0.95);
+        this.alpha = burst ? 1 : (0.38 + Math.random() * 0.45);
+        this.decay = burst ? 0.015 : 0.0014;
+        this.wobble = Math.random() * Math.PI * 2;
+      }
+
+      update() {
+        this.wobble += 0.025;
+        this.x += this.vx + Math.sin(this.wobble) * 0.4;
+        this.y += this.vy;
+        if (this.burst) this.vy += 0.09;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        if (this.alpha <= 0) return;
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, this.alpha);
+        ctx2d.font = `${this.size}px serif`;
+        ctx2d.fillText(this.char, this.x, this.y);
+        ctx2d.restore();
+      }
+    }
+
+    function spawnBurst(x, y, count = 18) {
+      for (let i = 0; i < count; i++) particles.push(new WinterParticle(x, y, true));
+    }
+
+    setInterval(() => {
+      if (particles.length < 44) particles.push(new WinterParticle());
+    }, 650);
+
+    function animateCanvas() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0 && p.y > -60 && p.y < canvas.height + 80);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    const gentleTapWords = [
+      "٣ ديسمبر يا ملاك ❄️",
+      "لطافتج تفرق 🌿",
+      "هدوء عيونج ✨",
+      "طيبة قلبج 🤍",
+      "دفء رغم المسافة 🧣"
+    ];
+
+    document.body.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('.hold-container') || e.target.closest('.gift-stage') || e.target.closest('.keepsake-card')) return;
+      spawnBurst(e.clientX, e.clientY, 7);
+      const word = document.createElement('span');
+      word.className = 'tap-float-word';
+      word.textContent = gentleTapWords[Math.floor(Math.random() * gentleTapWords.length)];
+      word.style.left = e.clientX + 'px';
+      word.style.top = e.clientY + 'px';
+      document.body.appendChild(word);
+      setTimeout(() => word.remove(), 1500);
+    });
+
+    /* ==========================================================
+       5. NAVIGATION, GIFT BOX & CHAPTERS LOGIC
+       ========================================================== */
+    let giftOpened = false;
+    const giftTrigger = document.getElementById('giftTrigger');
+    const giftHint = document.getElementById('giftHint');
+
+    giftTrigger.addEventListener('click', () => {
+      audioEngine.start();
+      const rect = giftTrigger.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + 30;
+
+      if (!giftOpened) {
+        giftOpened = true;
+        giftTrigger.classList.add('opened');
+        giftHint.textContent = "✨ انفتح صندوق ٣ ديسمبر! اضغطي بالأسفل حتى تقرين الكلمات يا ملاك 🤍";
+        giftHint.style.color = "#ffebb8";
+        audioEngine.playChime(880);
+        setTimeout(() => audioEngine.playChime(1046.5), 140);
+        spawnBurst(cx, cy, 32);
+      } else {
+        audioEngine.playChime(783.99);
+        spawnBurst(cx, cy, 16);
+      }
+    });
+
+    const screens = {
+      welcome: document.getElementById('welcomeScreen'),
+      chapters: document.getElementById('chaptersScreen'),
+      cards: document.getElementById('cardsScreen'),
+      gate: document.getElementById('gateScreen'),
+      final: document.getElementById('finalScreen')
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+    }
+
+    let currentChapter = 0;
+    const chapterDotsEl = document.getElementById('chapterDots');
+    const chapterCounterEl = document.getElementById('chapterCounter');
+    const chapterTagEl = document.getElementById('chapterTag');
+    const chapterIconEl = document.getElementById('chapterIcon');
+    const themePillTextEl = document.getElementById('themePillText');
+    const chapterTitleEl = document.getElementById('chapterTitle');
+    const chapterFushaEl = document.getElementById('chapterFusha');
+    const chapterIraqiEl = document.getElementById('chapterIraqi');
+    const whisperBoxEl = document.getElementById('whisperBox');
+    const writingCardEl = document.getElementById('writingCard');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    chapters.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = 'chapter-dot';
+      dot.addEventListener('click', () => {
+        currentChapter = idx;
+        renderChapter(currentChapter);
+      });
+      chapterDotsEl.appendChild(dot);
+    });
+
+    function renderChapter(idx) {
+      const item = chapters[idx];
+      writingCardEl.style.opacity = '0';
+      writingCardEl.style.transform = 'translateY(8px)';
+
+      setTimeout(() => {
+        chapterCounterEl.textContent = `الصفحة ${idx + 1} من ${chapters.length}`;
+        chapterTagEl.textContent = item.tag;
+        chapterIconEl.textContent = item.icon;
+        themePillTextEl.textContent = item.pill;
+        chapterTitleEl.textContent = item.title;
+        chapterFushaEl.textContent = item.fusha;
+        chapterIraqiEl.textContent = item.iraqi;
+        whisperBoxEl.textContent = item.whisper;
+        whisperBoxEl.classList.remove('show');
+
+        const dots = chapterDotsEl.querySelectorAll('.chapter-dot');
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+          d.classList.toggle('visited', i < idx);
+        });
+
+        prevBtn.disabled = idx === 0;
+        nextBtn.textContent = idx === chapters.length - 1 ? 'افتحي البطاقات الدافئة 🎁' : 'الصفحة التالية 🤍';
+
+        writingCardEl.style.opacity = '1';
+        writingCardEl.style.transform = 'translateY(0)';
+      }, 150);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', (e) => {
+      audioEngine.start();
+      audioEngine.playChime(659.25);
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      currentChapter = 0;
+      renderChapter(0);
+      showScreen('chapters');
+    });
+
+    document.getElementById('whisperBtn').addEventListener('click', (e) => {
+      whisperBoxEl.classList.toggle('show');
+      audioEngine.playChime(783.99);
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 12);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      audioEngine.playChime(587.33);
+      if (currentChapter < chapters.length - 1) {
+        currentChapter++;
+        renderChapter(currentChapter);
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 9);
+      } else {
+        showScreen('cards');
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.4, 18);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentChapter > 0) {
+        currentChapter--;
+        renderChapter(currentChapter);
+      }
+    });
+
+    document.getElementById('backFromCardsBtn').addEventListener('click', () => {
+      showScreen('chapters');
+    });
+
+    document.getElementById('toGateBtn').addEventListener('click', () => {
+      audioEngine.playChime(659.25);
+      resetHoldGate();
+      showScreen('gate');
+    });
+
+    let touchStartX = 0;
+    writingCardEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    writingCardEl.addEventListener('touchend', (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 48) {
+        if (diffX > 0 && currentChapter < chapters.length - 1) {
+          currentChapter++;
+          renderChapter(currentChapter);
+        } else if (diffX < 0 && currentChapter > 0) {
+          currentChapter--;
+          renderChapter(currentChapter);
+        }
+      }
+    }, { passive: true });
+
+    /* ==========================================================
+       6. HOLD-TO-UNLOCK SEAL GATE
+       ========================================================== */
+    const holdContainer = document.getElementById('holdContainer');
+    const progressRingFill = document.getElementById('progressRingFill');
+    const holdStatus = document.getElementById('holdStatus');
+    const CIRCUMFERENCE = 434;
+    let holdProgress = 0;
+    let holdInterval = null;
+    let unlocked = false;
+
+    function resetHoldGate() {
+      holdProgress = 0;
+      unlocked = false;
+      progressRingFill.style.strokeDashoffset = CIRCUMFERENCE;
+      holdContainer.classList.remove('pressing');
+      holdStatus.textContent = "استمري بالضغط لفتح الرسالة الختامية...";
+    }
+
+    function startHolding(e) {
+      if (unlocked) return;
+      e.preventDefault();
+      audioEngine.start();
+      holdContainer.classList.add('pressing');
+      holdStatus.textContent = "يُفتح الآن ختام هدية ٣ ديسمبر... 🤍";
+
+      clearInterval(holdInterval);
+      holdInterval = setInterval(() => {
+        holdProgress += 3.2;
+        if (holdProgress >= 100) {
+          holdProgress = 100;
+          unlocked = true;
+          clearInterval(holdInterval);
+          progressRingFill.style.strokeDashoffset = 0;
+          holdStatus.textContent = "٣ ديسمبر سعيد ودافئ يا ملاك ✨❄️";
+          audioEngine.playChime(880);
+          const rect = holdContainer.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 38);
+          setTimeout(() => {
+            showScreen('final');
+            celebrateWarmth();
+          }, 380);
+        } else {
+          const offset = CIRCUMFERENCE - (holdProgress / 100) * CIRCUMFERENCE;
+          progressRingFill.style.strokeDashoffset = offset;
+          if (Math.floor(holdProgress) % 25 === 0) {
+            audioEngine.playChime(440 + holdProgress * 3);
+          }
+        }
+      }, 45);
+    }
+
+    function stopHolding() {
+      if (unlocked) return;
+      holdContainer.classList.remove('pressing');
+      clearInterval(holdInterval);
+      if (holdProgress > 0 && holdProgress < 100) {
+        holdStatus.textContent = "لا ترفعي إصبعكِ.. استمري بالضغط حتى تكتمل الدائرة 🤍";
+        holdInterval = setInterval(() => {
+          holdProgress = Math.max(0, holdProgress - 4);
+          progressRingFill.style.strokeDashoffset = CIRCUMFERENCE - (holdProgress / 100) * CIRCUMFERENCE;
+          if (holdProgress === 0) clearInterval(holdInterval);
+        }, 30);
+      }
+    }
+
+    holdContainer.addEventListener('pointerdown', startHolding);
+    window.addEventListener('pointerup', stopHolding);
+    window.addEventListener('pointercancel', stopHolding);
+
+    document.getElementById('backToCardsBtn').addEventListener('click', () => {
+      showScreen('cards');
+    });
+
+    /* ==========================================================
+       7. FINAL CELEBRATION
+       ========================================================== */
+    function celebrateWarmth() {
+      audioEngine.playChime(783.99);
+      setTimeout(() => audioEngine.playChime(987.77), 130);
+      setTimeout(() => audioEngine.playChime(1046.5), 260);
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          spawnBurst(
+            window.innerWidth * (0.18 + Math.random() * 0.64),
+            window.innerHeight * (0.22 + Math.random() * 0.45),
+            18
+          );
+        }, i * 170);
+      }
+    }
+
+    document.getElementById('warmthBanner').addEventListener('click', celebrateWarmth);
+    document.getElementById('showerWarmthBtn').addEventListener('click', celebrateWarmth);
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      currentChapter = 0;
+      giftOpened = false;
+      giftTrigger.classList.remove('opened');
+      giftHint.textContent = "🎀 المسي صندوق الهدية حتى ينفتح...";
+      giftHint.style.color = "";
+      showScreen('welcome');
+    });
+  </script>
+</body>
+</html>
